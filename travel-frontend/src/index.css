@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Barlow:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Barlow', sans-serif; overflow-x: hidden; }
+h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+html { scroll-behavior: smooth; }
+
+/* Ken Burns */
+@keyframes kenburns {
+  0%   { transform: scale(1) translateX(0) translateY(0); }
+  100% { transform: scale(1.12) translateX(-1.5%) translateY(-1%); }
+}
+.kenburns-active { animation: kenburns 9s ease-in-out forwards; }
+
+/* Fade animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.fade-up   { animation: fadeUp 0.9s ease both; }
+.fade-up-1 { animation: fadeUp 0.9s 0.15s ease both; }
+.fade-up-2 { animation: fadeUp 0.9s 0.30s ease both; }
+.fade-up-3 { animation: fadeUp 0.9s 0.45s ease both; }
+.fade-up-4 { animation: fadeUp 0.9s 0.60s ease both; }
+
+/* Slider dots */
+.sdot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer; transition: all 0.4s;
+}
+.sdot.active {
+  width: 28px; border-radius: 4px;
+  background: #38bdf8;
+}
+
+/* Blue accent */
+:root {
+  --accent: #38bdf8;       /* sky-400 */
+  --accent-dark: #0ea5e9;  /* sky-500 */
+  --accent-deep: #0284c7;  /* sky-600 */
+  --dark: #0f172a;         /* slate-900 */
+  --dark2: #1e293b;        /* slate-800 */
+}
